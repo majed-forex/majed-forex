@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAJED FOREX | النخبة الإمبراطورية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* التنسيق الإمبراطوري الفخم */
+        :root { --gold: #ffd700; --dark-gold: #b8860b; --black: #050505; --card: #0f0f0f; --green: #00ff88; --text: #e0e0e0; }
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        body { margin: 0; background: var(--black); color: var(--text); font-family: 'Cairo', sans-serif; overflow-x: hidden; }
+        
+        .container { width: 95%; max-width: 500px; margin: 40px auto; padding-bottom: 50px; }
+        .card { background: var(--card); border: 1px solid #1a1a1a; border-radius: 40px; padding: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.9); position: relative; }
+        .gold-grad { background: linear-gradient(135deg, var(--gold), var(--dark-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        
+        /* الحقول والأزرار */
+        input, select { width: 100%; padding: 20px; margin: 12px 0; border-radius: 22px; border: 1px solid #252525; background: #151515; color: #fff; font-family: 'Cairo'; font-size: 1rem; }
+        input:focus { border-color: var(--gold); box-shadow: 0 0 15px rgba(255,215,0,0.1); outline: none; }
+        
+        .btn { width: 100%; padding: 20px; border-radius: 22px; border: none; font-weight: 900; cursor: pointer; margin-top: 15px; font-family: 'Cairo'; font-size: 1.1rem; text-transform: uppercase; }
+        .btn-gold { background: linear-gradient(45deg, var(--dark-gold), var(--gold)); color: #000; box-shadow: 0 8px 20px rgba(184,134,11,0.3); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(184,134,11,0.5); }
+        .btn-outline { background: transparent; color: var(--gold); border: 2px solid var(--gold); margin-top: 10px; }
+        
+        /* المتجر وشروط السحب */
+        .shop-header { text-align: center; margin-bottom: 25px; }
+        .price-tag { color: var(--green); font-size: 2.5rem; font-weight: 900; text-align: center; margin: 15px 0; text-shadow: 0 0 10px rgba(0,255,136,0.2); }
+        
+        .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 25px 0; }
+        .rule-card { background: #181818; padding: 15px; border-radius: 20px; border: 1px solid #222; text-align: center; font-size: 0.85rem; }
+        .rule-card b { display: block; color: var(--gold); font-size: 1.2rem; margin-top: 5px; }
+
+        /* شريط العرض والترقيم */
+        #offerBanner { background: var(--gold); color: #000; padding: 14px; text-align: center; font-weight: 900; display: none; position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .order-badge { background: var(--gold); color: #000; padding: 2px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: 900; margin-left: 10px; }
+
+        /* الأقسام */
+        section { display: none; animation: fadeIn 0.5s ease-in-out; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لوحة الإدارة وسجل الطلبات */
+        .admin-box { background: #141414; padding: 20px; border-radius: 25px; margin-bottom: 15px; border-right: 5px solid var(--gold); position: relative; }
+        .status-pill { padding: 4px 12px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; background: #222; color: var(--gold); }
+
+        /* مودال النجاح الفخم */
+        .modal-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; }
+        .modal-card { background: var(--card); padding: 40px; border-radius: 40px; text-align: center; border: 1px solid var(--gold); width: 90%; max-width: 400px; box-shadow: 0 0 50px rgba(255,215,0,0.2); }
+        .modal-icon { font-size: 5rem; margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+<div id="offerBanner"></div>
+
+<div class="container">
+    
+    <section id="authPage" class="active">
+        <div class="card">
+            <div class="shop-header">
+                <h1 class="gold-grad" style="font-size: 3rem; margin:0; cursor:pointer;" onclick="adminOpener()">MAJED</h1>
+                <h2 style="margin:0; letter-spacing: 8px; font-size: 0.9rem; color: #666;">FOREX ELITE</h2>
+            </div>
+            
+            <form id="authForm" onsubmit="handleAuth(event)" action="https://formspree.io/f/mjgjqlwr" method="POST">
+                <input type="hidden" name="نوع_العملية" id="authType">
+                <input type="tel" name="رقم_الهاتف" id="uPhone" placeholder="رقم الهاتف" required>
+                <input type="password" name="كلمة_السر" id="uPass" placeholder="كلمة السر" required>
+                <button type="submit" class="btn btn-gold">دخول النظام</button>
+            </form>
+            <p style="text-align:center; font-size:0.8rem; color:#444; margin-top:20px;">نظام تداول آمن ومحمي 100%</p>
+        </div>
+    </section>
+
+    <section id="shopPage">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">اختر حجم قوتك</h3>
+            <input type="range" id="slider" min="10000" max="400000" step="10000" value="10000" oninput="updateShop()">
+            
+            <div id="valSize" style="font-size:3.5rem; font-weight:900; text-align:center; margin:10px 0;">$10,000</div>
+            
+            <div class="rules-grid">
+                <div class="rule-card">تقسيم الأرباح <b>90% لك</b></div>
+                <div class="rule-card">هدف السحب <b>6% ربح</b></div>
+                <div class="rule-card">وقت السحب <b>في أي وقت</b></div>
+                <div class="rule-card">الخسارة اليومية <b>5%</b></div>
+            </div>
+            
+            <div id="valPrice" class="price-tag">$100</div>
+            
+            <button class="btn btn-gold" onclick="goS('payPage')">شراء الحساب الآن</button>
+            <button class="btn btn-outline" onclick="goS('myOrders')">متابعة طلباتي</button>
+        </div>
+    </section>
+
+    <section id="payPage">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">تأكيد الدفع الفوري</h3>
+            <div id="paySummary" style="background:#000; padding:20px; border-radius:25px; text-align:center; margin-bottom:15px; border:1px solid #222;"></div>
+            
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <input type="text" id="couponCode" placeholder="كود الخصم" style="margin:0;">
+                <button class="btn btn-gold" style="width:100px; margin:0;" onclick="applyCoupon()">خصم</button>
+            </div>
+
+            <select id="method" onchange="updateMethod()">
+                <option value="USDT">USDT (TRC20)</option>
+                <option value="Binance">Binance Pay</option>
+                <option value="بنكك">بنك الخرطوم (بنكك)</option>
+            </select>
+
+            <div id="methodInfo" style="color:var(--gold); font-size:1rem; margin:15px 0; text-align:center; font-weight:bold;"></div>
+
+            <form id="orderForm" onsubmit="handleOrder(event)" action="https://formspree.io/f/mjgjqlwr" method="POST">
+                <input type="hidden" name="الرقم_التسلسلي" id="mSerial">
+                <input type="hidden" name="رقم_العميل" id="mPhone">
+                <input type="hidden" name="الباقة_المختارة" id="mAccount">
+                <input type="hidden" name="المبلغ_النهائي" id="mAmount">
+                <input type="hidden" name="وسيلة_الدفع" id="mMethod">
+                <input type="text" name="رقم_العملية_TXID" id="proof" placeholder="أدخل رقم العملية هنا" required>
+                <button type="submit" class="btn btn-gold">تأكيد وإرسال الطلب</button>
+            </form>
+            <button class="btn btn-outline" onclick="goS('shopPage')">تراجع</button>
+        </div>
+    </section>
+
+    <section id="adminPanel">
+        <div class="card">
+            <h3 class="gold-grad">لوحة الإمبراطور</h3>
+            <label>شريط العرض:</label>
+            <input type="text" id="setBanner" placeholder="اكتب عرضاً فخماً">
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="setCoupon" placeholder="كود الخصم">
+                <input type="number" id="setDisc" placeholder="النسبة %">
+            </div>
+            <label>سعر صرف بنكك (للدولار):</label>
+            <input type="number" id="setRate" placeholder="4300">
+            
+            <button class="btn btn-gold" onclick="saveAdmin()">حفظ كل الإعدادات</button>
+            <hr style="border:0.1px solid #333; margin:25px 0;">
+            <div id="adminOrders"></div>
+            <button class="btn btn-outline" onclick="goS('shopPage')">العودة للمتجر</button>
+        </div>
+    </section>
+
+    <section id="myOrders">
+        <div class="card">
+            <h3 class="gold-grad">تاريخ عملياتك</h3>
+            <div id="userOrders"></div>
+            <button class="btn btn-gold" onclick="goS('shopPage')">الرجوع للرئيسية</button>
+        </div>
+    </section>
+
+</div>
+
+<div id="successModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="modal-icon">🏆</span>
+        <h2 style="color:var(--gold);">تم استلام طلبك بنجاح</h2>
+        <p style="line-height:1.8;">شكراً لك! طلبك الآن في يد الإدارة.<br>انتظر حوالي <b>30 دقيقة إلى 3 ساعات</b> كحد أقصى.<br>يمكنك مراقبة حالة الطلب من صفحة طلباتي.</p>
+        <button class="btn btn-gold" onclick="closeSuccess()">موافق (حسناً)</button>
+    </div>
+</div>
+
+<script>
+    // بيانات النظام
+    let orders = JSON.parse(localStorage.getItem('majed_mega_orders') || "[]");
+    let config = JSON.parse(localStorage.getItem('majed_mega_config') || '{"banner":"","coupon":"MAJED90","disc":10,"rate":4300}');
+    let discount = 0;
+
+    // التنقل بين الصفحات
+    function goS(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+        if(id === 'adminPanel') renderAdmin();
+        if(id === 'myOrders') renderUserOrders();
+        if(id === 'payPage') { discount = 0; updateMethod(); }
+    }
+
+    // تحديث أسعار المتجر
+    function updateShop() {
+        let v = document.getElementById('slider').value;
+        document.getElementById('valSize').innerText = "$" + parseInt(v).toLocaleString();
+        document.getElementById('valPrice').innerText = "$" + (v/100).toLocaleString();
+    }
+
+    // نظام الخصم
+    function applyCoupon() {
+        if(document.getElementById('couponCode').value.toUpperCase() === config.coupon) {
+            discount = config.disc; alert("تم تطبيق الخصم الإمبراطوري!"); updateMethod();
+        } else { alert("الكود غير صحيح"); }
+    }
+
+    // تفاصيل الدفع والصرف
+    function updateMethod() {
+        let m = document.getElementById('method').value;
+        let usd = parseInt(document.getElementById('slider').value) / 100;
+        let finalUsd = usd - (usd * (discount/100));
+        let summ = document.getElementById('paySummary');
+        let info = document.getElementById('methodInfo');
+
+        if(m === 'بنكك') {
+            let sdn = finalUsd * config.rate;
+            summ.innerHTML = `المبلغ المطلوب سداده:<br><b style="color:var(--green); font-size:2rem;">${sdn.toLocaleString()} SDG</b>`;
+            info.innerHTML = "تحويل بنكك: <b>8399156</b><br>باسم: <b>عبد الماجد النعيم</b>";
+        } else {
+            summ.innerHTML = `المبلغ المطلوب سداده:<br><b style="color:var(--green); font-size:2rem;">$${finalUsd.toLocaleString()}</b>`;
+            info.innerHTML = (m === 'Binance') ? "Binance ID: <b>1117439739</b>" : "USDT TRC20: <br><small style='font-size:0.7rem'>TKDQ1BAg9AQvtkWbJweyD8HPjxNRZGQve8</small>";
+        }
+    }
+
+    // معالجة الدخول (إرسال للإيميل)
+    function handleAuth(e) {
+        e.preventDefault();
+        let p = document.getElementById('uPhone').value, s = document.getElementById('uPass').value;
+        let user = JSON.parse(localStorage.getItem('majed_mega_user'));
+        
+        document.getElementById('authType').value = (user && user.p === p) ? "دخول مستخدم" : "تسجيل جديد";
+        localStorage.setItem('majed_mega_user', JSON.stringify({p, s}));
+
+        // إرسال لـ Formspree بسرعة
+        fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
+        goS('shopPage');
+    }
+
+    // معالجة الطلب (ترقيم + إرسال مزدوج)
+    function handleOrder(e) {
+        e.preventDefault();
+        let user = JSON.parse(localStorage.getItem('majed_mega_user'));
+        let orderNum = orders.length + 1;
+        let serial = `Order-${orderNum}/${new Date().getFullYear()}`;
+
+        // تعبئة البيانات المخفية
+        document.getElementById('mSerial').value = serial;
+        document.getElementById('mPhone').value = user.p;
+        document.getElementById('mAccount').value = document.getElementById('valSize').innerText;
+        document.getElementById('mAmount').value = document.getElementById('paySummary').innerText;
+        document.getElementById('mMethod').value = document.getElementById('method').value;
+
+        // حفظ محلي للإدارة
+        orders.push({
+            id: orderNum, serial: serial, p: user.p, 
+            size: document.getElementById('valSize').innerText, 
+            amt: document.getElementById('mAmount').value, 
+            method: document.getElementById('method').value,
+            pr: document.getElementById('proof').value,
+            status: "⏳ تحت المراجعة", date: new Date().toLocaleString()
+        });
+        localStorage.setItem('majed_mega_orders', JSON.stringify(orders));
+
+        // إرسال للإيميل (سرعة خيالية)
+        fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
+
+        // إظهار المودال
+        document.getElementById('successModal').style.display = 'flex';
+    }
+
+    function closeSuccess() {
+        document.getElementById('successModal').style.display = 'none';
+        goS('myOrders');
+    }
+
+    // عرض الإدارة (مرقم)
+    function renderAdmin() {
+        document.getElementById('setBanner').value = config.banner;
+        document.getElementById('setCoupon').value = config.coupon;
+        document.getElementById('setDisc').value = config.disc;
+        document.getElementById('setRate').value = config.rate;
+        
+        document.getElementById('adminOrders').innerHTML = orders.map((o, i) => `
+            <div class="admin-box">
+                <span class="order-badge">الترتيب: ${o.id}</span>
+                <b style="color:var(--gold)">العميل: ${o.p}</b><br>
+                <small>${o.serial} | ${o.date}</small><hr style="border:0.1px solid #222">
+                الحساب: ${o.size} | الدفع: ${o.amt}<br>
+                TXID: <code style="color:var(--green)">${o.pr}</code><br>
+                <button class="btn btn-gold" style="padding:8px; height:auto; margin-top:10px; font-size:0.8rem;" onclick="activateOrder(${i})">تفعيل الحساب ✅</button>
+            </div>`).reverse().join('') || "لا توجد طلبات بعد";
+    }
+
+    function activateOrder(i) { orders[i].status = "تم التفعيل ✅"; localStorage.setItem('majed_mega_orders', JSON.stringify(orders)); renderAdmin(); }
+
+    // عرض طلبات الزبون
+    function renderUserOrders() {
+        let user = JSON.parse(localStorage.getItem('majed_mega_user'));
+        let my = orders.filter(o => o.p === user.p);
+        document.getElementById('userOrders').innerHTML = my.map(o => `
+            <div class="admin-box">
+                <b>باقة تمويل ${o.size}</b><br>
+                المبلغ: ${o.amt}<br>
+                الحالة: <span class="status-pill">${o.status}</span>
+            </div>`).reverse().join('') || "لم تقم بأي طلبات بعد";
+    }
+
+    function saveAdmin() {
+        config.banner = document.getElementById('setBanner').value;
+        config.coupon = document.getElementById('setCoupon').value.toUpperCase();
+        config.disc = document.getElementById('setDisc').value;
+        config.rate = document.getElementById('setRate').value;
+        localStorage.setItem('majed_mega_config', JSON.stringify(config));
+        applyAdmin(); alert("تم حفظ إعدادات الإمبراطورية");
+    }
+
+    function applyAdmin() {
+        let b = document.getElementById('offerBanner');
+        if(config.banner) { b.innerText = config.banner; b.style.display = 'block'; }
+        else b.style.display = 'none';
+    }
+
+    let taps = 0;
+    function adminOpener() { taps++; if(taps>=5) { if(prompt("باسوورد المدير:")==="0924") goS('adminPanel'); taps=0; } }
+
+    window.onload = () => { updateShop(); applyAdmin(); };
+</script>
+
+</body>
+</html>
